@@ -1,0 +1,98 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RalDot • Welcome</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#f2f6fc;color:#101b38;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(960px,95%);display:grid;grid-template-columns:45% 55%;background:white;border-radius:32px;overflow:hidden;box-shadow:0 22px 80px #13295712}
+aside{display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 10% 95%,#ffe6db,transparent 52%),radial-gradient(circle at 90% 5%,#d9e6ff,transparent 58%),#f9faff;position:relative}
+svg{display:block;width:132px;margin:auto}b{display:block;font-size:42px;letter-spacing:-2px}p{color:#56637d;line-height:1.5;margin:8px 0 20px}section{padding:54px 15%;align-self:center}h1{font-size:32px;letter-spacing:-1.3px;margin:0}label{display:block;font-weight:600;font-size:14px;margin:18px 0 7px}input,button{font:inherit;border:0;border-radius:14px}input{width:100%;background:#f2f5fa;color:inherit;padding:16px;border:1px solid #e2e9f4}input:focus-visible,button:focus-visible{outline:3px solid #719ff8}button{background:none;color:#1849ad;font-size:14px;font-weight:650;cursor:pointer;padding:10px}button:hover{background:#edf3ff}.primary{background:#1849ad;color:white;width:100%;padding:17px;margin:18px 0 6px;font-size:16px}.primary:hover{background:#103889}.row{position:relative}.row button{position:absolute;right:5px;top:7px}#pass{padding-right:74px}.center{text-align:center}small{display:block;color:#5a6880;font-size:13px;line-height:1.5}#error{color:#a92821;margin-top:8px}#intro{position:fixed;inset:0;background:white;display:grid;place-content:center;text-align:center;z-index:3;animation:fade .4s 2.1s both reverse}#intro svg{width:158px}#intro circle{transform-origin:center;animation:pop .36s both}#intro g{transform-origin:center;animation:turn .83s .18s both}#intro b{animation:fade .38s .78s both}#intro p{animation:fade .35s 1.08s both;color:inherit}#intro button{position:absolute;right:16px;top:16px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.15)}to{transform:scale(1)}}@keyframes turn{from{opacity:0;transform:rotate(-160deg) scale(.5)}to{opacity:1;transform:none}}
+@media(max-width:730px){body{background:white}main{display:block;width:100%;box-shadow:none;border-radius:0;max-width:480px}aside{background:white;padding-top:28px}aside svg{width:76px}aside b{font-size:30px}aside p{display:none}section{padding:28px 7%}h1{font-size:27px;text-align:center}h1+p{text-align:center;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+[hidden]{display:none!important}
+</style>
+<div id="intro"><div id="art"><svg viewBox="-95 -95 190 190" aria-hidden="true"><g><path fill="#F45542" d="M-11 -74 C-78 -62 -94 6 -38 28 C-61 7 -49 -35 -13 -43 C20 -10 49 -107 -11 -74"/><path transform="rotate(180)" fill="#1849AD" d="M-11 -74 C-78 -62 -94 6 -38 28 C-61 7 -49 -35 -13 -43 C20 -10 49 -107 -11 -74"/></g><circle r="12.5" fill="#FFAF12"/></svg><b>RalDot</b><p>Different people. One connection.</p></div><button id="skip">Skip</button></div>
+<main inert><aside></aside><section>
+<form><h1>Welcome back</h1><p id="sub">Sign in to pick up where you left off.</p>
+<div id="profile" hidden><label for="person">Display name</label><input id="person" placeholder="Your name" maxlength="40" autocomplete="off"></div>
+<label for="mail">Email address</label><input id="mail" type="email" placeholder="you@example.com" required autocomplete="off">
+<label for="pass">Password</label><div class="row"><input id="pass" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password"><button type="button" id="show">Show</button></div>
+<small id="error" role="alert"></small>
+<button class="primary" id="go">Sign in</button>
+<div class="center"><button id="toggle" type="button">Create an account</button></div>
+<small class="center">Preview only. Use sample details. Nothing is saved or sent.</small></form>
+<div id="done" hidden><h1 id="greeting"></h1><p id="note"></p><button class="primary" id="back">Back to sign in</button></div>
+<div class="center"><button id="replay">Replay intro</button></div>
+</section></main>
+<script>
+const el=s=>document.querySelector(s),main=el('main'),form=el('form'),pw=el('#pass'),person=el('#person'),intro=el('#intro');
+el('aside').innerHTML=el('#art').innerHTML;
+let signup=false,timer;
+function closeIntro(){clearTimeout(timer);intro.hidden=true;main.inert=false}
+function play(){main.inert=true;intro.hidden=false;clearTimeout(timer);timer=setTimeout(closeIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?0:2500)}
+el('#skip').onclick=closeIntro;el('#replay').onclick=play;play();
+function mode(v){signup=v;form.hidden=false;el('#done').hidden=true;el('#profile').hidden=!v;person.required=v;el('h1').textContent=v?'Create your account':'Welcome back';el('#sub').textContent=v?'Choose a name your friends will recognise.':'Sign in to pick up where you left off.';el('#go').textContent=v?'Create account':'Sign in';el('#toggle').textContent=v?'Already a member? Sign in':'Create an account';pw.value='';pw.type='password';el('#show').textContent='Show';el('#error').textContent=''}
+el('#toggle').onclick=()=>mode(!signup);el('#back').onclick=()=>{form.reset();mode(false)};
+el('#show').onclick=()=>{pw.type=pw.type==='password'?'text':'password';el('#show').textContent=pw.type==='text'?'Hide':'Show'};
+form.onsubmit=e=>{e.preventDefault();if(signup&&!person.value.trim()){el('#error').textContent='Enter a display name.';person.focus();return}
+enter(signup?person.value.trim():'Ram')}
+</script>
+<style>
+#demo{background:#eaf1ff;color:#1849ad}
+#app{--navy:#101b38;--muted:#62708a;--paper:white;--bg:#f3f6fc;--line:#e7ecf5;--accent:#1849ad;display:grid;grid-template-columns:350px minmax(0,1fr);width:min(1180px,100vw);height:min(860px,100dvh);background:var(--paper);color:var(--navy);border-radius:24px;overflow:hidden;box-shadow:0 16px 70px #11224414}
+#app.dark{--paper:#111e35;--bg:#0b1527;--navy:#f2f6ff;--muted:#aebdd6;--line:#293955;--accent:#95baff}
+body:has(.dark){background:#08101d}
+#app *{min-width:0}#app b{display:block;font-size:16px;letter-spacing:-.3px}#app small{color:var(--muted)}#app button{color:inherit}#app button:hover,#app .active{background:var(--bg);color:var(--accent)}
+#app svg{width:22px;height:22px;margin:0}#app input{background:var(--bg);border:1px solid var(--line);padding:13px;color:inherit}#app input::placeholder{color:var(--muted)}
+#side,#room{display:flex;flex-direction:column;min-height:0}#side{border-right:1px solid var(--line)}#room{background:var(--bg)}
+#list,#thread{overflow:auto;flex:1;padding:12px 16px}#thread{padding:24px 6%;overflow-wrap:anywhere}
+#app header,#app nav,.flex,#compose,.contact{display:flex;align-items:center;gap:10px}
+#app header{padding:16px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+#app #brand svg{width:36px;height:36px}#app #brand b{font-size:24px;letter-spacing:-1px}#app em{font:600 11px system-ui;color:var(--accent);padding:5px 9px;background:var(--bg);border-radius:24px}
+.grow{flex:1}#app h2{margin:6px 0 15px;letter-spacing:-.8px}#app nav{justify-content:space-around;padding:9px 4px;border-top:1px solid var(--line);gap:0}#app nav button{display:grid;justify-items:center;gap:5px;font-size:12px;color:var(--muted)}#app nav .active{color:var(--accent)}
+.contact{width:100%;text-align:left;padding:13px 9px;font-weight:400}#app .contact small,#app .contact b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#app .contact small{margin-top:4px}.avatar{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;color:#fff;font:700 17px system-ui;flex:none}
+#strip{display:flex;overflow:auto;gap:5px;padding:12px 0;scrollbar-width:none}#strip button{flex:none;display:grid;gap:7px;justify-items:center;padding:6px;font-size:12px}#strip .avatar{outline:2px solid #f45542;outline-offset:2px}
+#app .primary,#app .send{background:#1849ad;color:white}#app .send{border-radius:50%;padding:12px;flex:none}#app .send:hover,#app .primary:hover{background:#103889;color:white}
+#compose{padding:15px;background:var(--paper)}.bubble{background:var(--paper);width:fit-content;max-width:82%;border-radius:19px 19px 19px 4px;margin:13px 0;padding:12px 16px;line-height:1.45;white-space:pre-wrap}.mine{background:#1849ad;color:white;margin-left:auto;border-radius:19px 19px 4px 19px}#app .bubble small{font-size:11px;margin-top:4px;text-align:right}#app .mine small{color:#dce6fc}.middle{margin:auto;text-align:center;padding:26px;overflow-wrap:anywhere}.middle .avatar{margin:auto;width:76px;height:76px;font-size:28px}#app .story{margin:auto;width:min(90%,390px);padding:32px;display:grid;align-content:center;text-align:center;background:linear-gradient(140deg,#ff7962,#bb324e 55%,#432976);color:white;min-height:65%;border-radius:26px;overflow-wrap:anywhere;overflow:auto}#app .story h2{font-size:30px;margin:26px 0}#app .story button{background:#ffffff28;color:white}#app .back{display:none}#app .badge{background:#f45542;width:9px;height:9px;border-radius:50%;display:inline-block}#app .danger{color:#e84c40}#app .big{font-size:26px;margin:14px 0}#app #room header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){#app{border-radius:0;height:100dvh;grid-template-columns:100%}#app:not(.detail) #room,#app.detail #side{display:none}#app .back{display:block}#app header{padding:12px;gap:5px}#app nav{padding-bottom:max(9px,env(safe-area-inset-bottom))}}
+</style>
+<div id="app" hidden><div id="side"><header id="brand"></header><div id="list"></div><nav></nav></div><div id="room"></div></div>
+<script>
+const app=el('#app'),list=el('#list'),room=el('#room'),paths={Chats:'M21 11a9 9 0 0 1-12 8.5L3 21l1.5-6A9 9 0 1 1 21 11Z M8 10h8M8 14h5',Stories:'M12 3a9 9 0 1 1-9 9M4 8l1-2M8 4l1-.5M9 8l7 4-7 4Z',Calls:'M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q-1 3-7 0Q4 16 3 6Z',Profile:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0',Back:'M20 12H4l7-7M4 12l7 7',Send:'M3 3l18 9-18 9 3-9Z M6 12h15',Theme:'M20 15A9 9 0 0 1 9 4a8 8 0 1 0 11 11Z',Video:'M3 6h12v12H3Z M15 10l6-4v12l-6-4',New:'M12 4v16M4 12h16'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>',button=(k,fn)=>'<button aria-label="'+k+'" onclick="'+fn+'">'+icon(k)+'</button>',safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const colors=['#bd3f51','#1849ad','#7953b0','#186e68','#9e5525','#506794']
+let people,stories,calls,me,bio,tab,selected,query,drafts
+const avatar=(i,n=people[i].n)=>'<span class="avatar" style="background:'+colors[i%6]+'">'+safe(Array.from(n)[0])+'</span>'
+el('#replay').insertAdjacentHTML('beforebegin','<button class="primary" id="demo">Explore demo</button>')
+el('#demo').onclick=()=>enter('Ram')
+function enter(name){
+form.reset();main.hidden=true;app.hidden=false;me=name;bio='Available';drafts={};selected=0;query=''
+people=['Dhanya','Kishore','Pal','Maya','Arjun','Nila'].map((n,i)=>({n,unread:i===1||i===3,msg:[[0,['Coffee after class?','Got a minute?','Practice today?','Just landed!','Ready for the demo?','Weekend plans?'][i],'9:18'],[1,['Yes! Same place?','Sure, send it over','I’ll bring the ball 🏀','How was the flight?','Almost there','Let’s go for a ride'][i],'9:22'],[0,['Meet you at the café at 5 ☕','Sent the updated slides','Court’s free at 6','The view was incredible!','See you in the lab','Sunday morning?'][i],'9:27']]}))
+stories=[[0,'Coffee first. Everything else later ☕'],[2,'One more game 🏀'],[3,'Hello, Chennai! 🌊'],[5,'Sunday on two wheels 🚲']]
+calls=[[1,'Missed','09:10'],[0,'Outgoing','Yesterday'],[4,'Incoming','Monday']]
+el('#brand').innerHTML=el('#art svg').outerHTML+'<b class="grow">RalDot</b><em>Local demo</em>'+button('Theme',"app.classList.toggle('dark')")
+page('Chats')}
+function page(t){tab=t;query='';app.classList.remove('detail');el('#app nav').innerHTML=['Chats','Stories','Calls','Profile'].map(k=>'<button class="'+(t===k?'active':'')+'" onclick="page(\''+k+'\')">'+icon(k)+k+'</button>').join('')
+list.innerHTML='<h2>'+t+'</h2>'
+if(t==='Chats'){list.innerHTML+='<input id="find" aria-label="Search chats" placeholder="Search people or messages"><div id="strip">'+stories.map((s,i)=>'<button onclick="story('+i+')">'+avatar(s[0],who(s[0]))+safe(who(s[0]).slice(0,8))+'</button>').join('')+'</div><div id="rows"></div>';el('#find').oninput=e=>{query=e.target.value.toLowerCase();rows()};chat(selected,false)}
+if(t==='Stories'){list.innerHTML+='<button class="primary" onclick="createStory()">+ Add a text story</button>'+stories.map(([i,s],j)=>row(i,s,'story('+j+')')).join('');story(0,false)}
+if(t==='Calls'){list.innerHTML+='<small>Call simulation only. No audio or video is sent.</small><button class="primary" onclick="choose()">New call</button>'+calls.map(([i,s,d])=>row(i,s+' · '+d,'options('+i+')')).join('');choose(false)}
+if(t==='Profile')profile()}
+const who=i=>i===6?me:people[i].n
+function row(i,text,fn,end='',active=false){return '<button class="contact '+(active?'active':'')+'" onclick="'+fn+'">'+avatar(i,who(i))+'<span class="grow"><b>'+safe(who(i))+'</b><small>'+safe(text)+'</small></span>'+end+'</button>'}
+function rows(){el('#rows').innerHTML=people.map((p,i)=>{let m=p.msg.at(-1);if(![p.n,...p.msg.map(x=>x[1])].join(' ').toLowerCase().includes(query))return '';return row(i,m[1],'chat('+i+')','<small>'+m[2]+' '+(p.unread?'<span class="badge" aria-label="Unread"></span>':'')+'</small>',selected===i)}).join('')||'<small>No matching chats</small>'}
+function panel(title,content,open=true,extra=''){app.classList.toggle('detail',open);room.innerHTML='<header><button class="back" aria-label="Back" onclick="page(tab)">'+icon('Back')+'</button><div class="grow">'+title+'</div>'+extra+'</header>'+content}
+const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+function chat(i,open=true){selected=i;let p=people[i];if(open||innerWidth>760)p.unread=false;rows()
+panel('<b>'+p.n+'</b><small>Demo conversation</small>','<div id="thread" role="log"></div><form id="compose"><input aria-label="Message" maxlength="1500" placeholder="Write a message…" autocomplete="off"><button class="send" aria-label="Send">'+icon('Send')+'</button></form>',open,button('Calls','options('+i+')')+button('Video','callDemo('+i+',true)'))
+let field=el('#compose input');field.value=drafts[i]||'';field.oninput=()=>drafts[i]=field.value
+function paint(){let log=el('#thread');log.innerHTML='<small class="center">Today · Only visible in this preview</small>'+p.msg.map(([mine,s,t])=>'<div class="bubble '+(mine?'mine':'')+'">'+safe(s)+'<small>'+t+'</small></div>').join('');log.scrollTop=log.scrollHeight}
+paint();el('#compose').onsubmit=e=>{e.preventDefault();if(!field.value.trim())return;p.msg.push([1,field.value.trim(),now()]);field.value=drafts[i]='';paint();rows();field.focus()}}
+function story(j,open=true){let [i,s]=stories[j];panel('<b>'+safe(who(i))+'</b><small>Story '+(j+1)+' of '+stories.length+'</small>','<div class="story"><h2>'+safe(s)+'</h2><div><button onclick="story('+(j+stories.length-1)%stories.length+')">Previous</button> <button onclick="story('+(j+1)%stories.length+')">Next</button></div>'+(i===6?'<button onclick="stories.shift();page(tab)">Delete my story</button>':'')+'</div>',open)}
+function createStory(){panel('<b>My story</b>','<form class="middle"><label for="moment">Share a moment</label><input required maxlength="100" id="moment" placeholder="What’s on your mind?"><button class="primary">Save demo story</button></form>');el('#room form').onsubmit=e=>{e.preventDefault();let s=el('#moment').value.trim();if(!s)return;stories=stories.filter(x=>x[0]!==6);stories.unshift([6,s]);page(tab);story(0)}}
+function choose(open=true){panel('<b>Choose a contact</b>','<div id="thread">'+people.map((p,i)=>row(i,'Voice or video demo','options('+i+')')).join('')+'</div>',open)}
+function options(i){panel('<b>Call preview</b>','<div class="middle">'+avatar(i)+'<b class="big">'+people[i].n+'</b><small>No one will be contacted.</small><button class="primary" onclick="callDemo('+i+',false)">Voice call demo</button><button onclick="callDemo('+i+',true)">Video call demo</button></div>')}
+function callDemo(i,v){panel('<b>Simulated '+(v?'video':'voice')+' call</b>','<div class="middle">'+avatar(i)+'<b class="big">'+people[i].n+'</b><small>Demo · Camera and microphone off</small><button class="primary" style="background:#bb3344" id="end">End demo</button></div>');calls.unshift([i,v?'Video demo':'Voice demo',now()]);el('#end').onclick=()=>tab==='Chats'?chat(i):page(tab)}
+function profile(open=false){list.innerHTML='<h2>Profile</h2>'+row(6,bio,'profile(true)')+'<button class="primary" onclick="profile(true)">Edit profile</button><button onclick="app.classList.toggle(\'dark\')">Switch theme</button><button class="danger" id="exit">Exit demo</button><small>Changes last until you exit or reload.</small>'
+el('#exit').onclick=()=>{app.hidden=true;main.hidden=false;mode(false)}
+panel('<b>Edit profile</b>','<form class="middle">'+avatar(6,me)+'<label for="nick">Display name</label><input id="nick" required maxlength="40" value="'+safe(me)+'"><label for="bio">About</label><input id="bio" maxlength="90" value="'+safe(bio)+'"><button class="primary">Save changes</button><small id="saved" role="status"></small></form>',open)
+el('#room form').onsubmit=e=>{e.preventDefault();if(!el('#nick').value.trim())return;me=el('#nick').value.trim();bio=el('#bio').value.trim()||'Available';profile();el('#saved').textContent='Saved for this demo.'}}
+</script></html>

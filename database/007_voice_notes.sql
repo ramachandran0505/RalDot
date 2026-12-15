@@ -1,0 +1,1 @@
+update storage.buckets set allowed_mime_types = array(select distinct mime from unnest(allowed_mime_types || array['audio/mp4','audio/webm','audio/ogg']) mime) where id='raldot-attachments' and public=false;

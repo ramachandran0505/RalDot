@@ -1,0 +1,1 @@
+{"name":"raldot-web","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"@types/estree":"https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz","react":"19.1.0","react-dom":"19.1.0","rollup":"https://registry.npmjs.org/rollup/-/rollup-4.70.2.tgz"},"devDependencies":{"vite":"^7.3.8"}}
